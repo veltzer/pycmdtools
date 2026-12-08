@@ -105,9 +105,7 @@ class SchemaCacheTests(unittest.TestCase):
                 response.json.return_value = {"type": "object"}
                 with mock.patch.object(schema_cache.requests, "get", return_value=response):
                     schema_cache.fetch_schema(url, use_cache=True, memory_cache={})
-                assert [p.name for p in schema_cache.Path(d).iterdir()] == [
-                    hashlib.sha256(url.encode()).hexdigest() + ".json"
-                ]
+                assert [p.name for p in schema_cache.Path(d).iterdir()] == [hashlib.sha256(url.encode()).hexdigest() + ".json"]
             finally:
                 schema_cache.CACHE_DIR = orig
 
@@ -155,8 +153,7 @@ class SchemaCacheTests(unittest.TestCase):
                 assert not schema_cache.remove_entry(url)
                 assert schema_cache.list_entries() == []
                 # clear_all counts what it deletes
-                with open(_cache_file("https://example.com/two.json"),
-                          "w", encoding="utf-8") as fh:
+                with open(_cache_file("https://example.com/two.json"), "w", encoding="utf-8") as fh:
                     json.dump({"url": "https://example.com/two.json", "schema": {}}, fh)
                 assert schema_cache.clear_all() == 1
             finally:

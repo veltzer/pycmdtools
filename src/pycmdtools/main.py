@@ -1,6 +1,7 @@
 """
 The default group of operations that pycmdtools has
 """
+
 import collections
 import csv
 import json
@@ -52,10 +53,7 @@ from pycmdtools.utils import (
 
 @register_endpoint(
     description="Find all bad symbolic links in a folder",
-    configs=[
-        ConfigFolder,
-        ConfigUseStandardExceptions
-    ],
+    configs=[ConfigFolder, ConfigUseStandardExceptions],
 )
 def symlinks_find_bad() -> None:
     for full in yield_bad_symlinks(
@@ -68,10 +66,7 @@ def symlinks_find_bad() -> None:
 
 @register_endpoint(
     description="remove all bad symlinks",
-    configs=[
-        ConfigFolder,
-        ConfigUseStandardExceptions
-    ],
+    configs=[ConfigFolder, ConfigUseStandardExceptions],
 )
 def symlinks_remove_bad() -> None:
     remove_bad_symlinks(
@@ -111,10 +106,7 @@ def change_first_line() -> None:
     print(f"actually_changed is [{actually_changed}]")
 
 
-@register_endpoint(
-    description="Print unique values and their count",
-    allow_free_args=True
-)
+@register_endpoint(description="Print unique values and their count", allow_free_args=True)
 def line_value_histogram() -> None:
     saw: defaultdict[str, int] = defaultdict(int)
     for line in diamond_lines(get_free_args()):
@@ -123,10 +115,7 @@ def line_value_histogram() -> None:
         print(f"{k}\t{v!s}")
 
 
-@register_endpoint(
-    description="Filter out non unique values from a stream, even if not sorted",
-    allow_free_args=True
-)
+@register_endpoint(description="Filter out non unique values from a stream, even if not sorted", allow_free_args=True)
 def unique() -> None:
     saw = set()
     for line in diamond_lines(get_free_args()):
@@ -135,19 +124,13 @@ def unique() -> None:
             print(line, end="")
 
 
-@register_endpoint(
-    description="check python files for syntax",
-    allow_free_args=True
-)
+@register_endpoint(description="check python files for syntax", allow_free_args=True)
 def python_check_syntax() -> None:
     for filename in get_free_args():
         do_python_check_syntax(filename)
 
 
-@register_endpoint(
-    description="print all command line arguments",
-    allow_free_args=True
-)
+@register_endpoint(description="print all command line arguments", allow_free_args=True)
 def print_all_args() -> None:
     print(f"number of command line arguments is {len(get_free_args())}")
     for i, s in enumerate(get_free_args()):
@@ -172,10 +155,7 @@ def progress() -> None:
     """
 
 
-@register_endpoint(
-    description="Print statistics about a list of numbers",
-    allow_free_args=True
-)
+@register_endpoint(description="Print statistics about a list of numbers", allow_free_args=True)
 def stats() -> None:
     total_sum = 0.0
     total_sum2 = 0.0
@@ -355,10 +335,7 @@ def validate_jsonschema() -> None:
             validator.check_schema(data)
 
 
-@register_endpoint(
-    description="Validate XML files",
-    allow_free_args=True
-)
+@register_endpoint(description="Validate XML files", allow_free_args=True)
 def validate_xml() -> None:
     for filename in get_free_args():
         etree.parse(filename)

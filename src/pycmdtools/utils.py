@@ -1,4 +1,4 @@
-""" utils.py """
+"""utils.py"""
 
 import functools
 import hashlib
@@ -87,9 +87,9 @@ def remove_bad_symlinks(folder: str, *, use_standard_exceptions: bool) -> None:
     remove bad symbolic links from a folder
     """
     for full in yield_bad_symlinks(
-            folder=folder,
-            use_standard_exceptions=use_standard_exceptions,
-            onerror=error,
+        folder=folder,
+        use_standard_exceptions=use_standard_exceptions,
+        onerror=error,
     ):
         print(f"removing [{full}]")
         os.unlink(full)

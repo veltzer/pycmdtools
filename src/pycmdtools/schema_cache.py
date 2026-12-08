@@ -2,6 +2,7 @@
 Disk-persistent cache for JSON schemas fetched by URL.
 Stores schemas as individual JSON files under ~/.cache/pycmdtools/schemas/.
 """
+
 import hashlib
 import json
 import os

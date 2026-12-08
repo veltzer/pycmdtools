@@ -37,12 +37,14 @@ def do_python_check_syntax(filename: str) -> None:
         sys.exit(1)
 
     # check the syntax
-    out = subprocess.check_output([
-        check_with,
-        "-m",
-        "py_compile",
-        filename,
-    ]).decode()
+    out = subprocess.check_output(
+        [
+            check_with,
+            "-m",
+            "py_compile",
+            filename,
+        ]
+    ).decode()
     # check that there is no output
     if out != "":
         print(f"out is [{out}]")
